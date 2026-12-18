@@ -26,8 +26,10 @@ python3 soar_pb_monitor.py -c pb_monitor.ini                  # gerçek çalış
 python3 soar_pb_monitor.py -c pb_monitor.ini --list-statuses  # SOAR'daki status değerlerini gösterir
 ```
 
-Düzenli çalışması için cron'a eklenir, örneğin saatte bir:
+Düzenli çalışması için cron'a eklenir. Örnek ini `lookback_minutes = 1440` (24 saat) olduğu için günde bir, sabah 08:00'de:
 
 ```
-0 * * * * python3 /opt/pb_monitor/soar_pb_monitor.py -c /opt/pb_monitor/pb_monitor.ini
+0 8 * * * cd /opt/pb_monitor && python3 soar_pb_monitor.py -c pb_monitor.ini
 ```
+
+`state.json` ve `pb_monitor.log` çalıştırılan dizine yazılır, bu yüzden cron'da önce `cd` yapılır.
